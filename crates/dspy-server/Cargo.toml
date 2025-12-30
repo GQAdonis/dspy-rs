@@ -1,0 +1,19 @@
+[package]
+name = "dspy-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.8" # Using latest 0.8 as seen in logs, or 0.7 if safer. 
+# Logs showed axum v0.8.8 being added previously? No wait, logs showed axum v0.8.8. Let's use 0.7 to match dspy deps if dspy uses it, or 0.8 if we want latest.
+# dspy uses axum 0.8 ?? No, dspy doesn't use axum directly yet, but rust-mcp-sdk brought in axum 0.8.8.
+# So we should align with that to avoid duplicate versions.
+tokio = { version = "1.0", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tracing = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+async-trait = "0.1"
+futures = "0.3"
+dspy = { path = "../dspy" }

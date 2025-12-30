@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+
+members = [
+  "crates/dspy",
+  "crates/dspy-core", "crates/dspy-server",
+  "tools/dspy-cli",
+]
+
+default-members = [
+  "crates/dspy",
+  "tools/dspy-cli",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+anyhow = "1.0"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+thiserror = "2.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Workspace-only settings like profiles should live at the workspace root. [15]
+[profile.dev]
+debug = 2
+
+[profile.release]
+lto = true
+codegen-units = 1

@@ -1,0 +1,6 @@
+/target
+.env
+coverage_output.log
+coverage_report/
+.DS_Store
+**/*.log
